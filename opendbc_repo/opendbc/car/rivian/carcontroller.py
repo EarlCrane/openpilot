@@ -61,7 +61,11 @@ class CarController(CarControllerBase, MadsCarController):
     if self.CP.openpilotLongitudinalControl:
       # CC.enabled lags the ACM clearing its feature status by the selfdrived/controlsd round trip
       long_enabled = CC.enabled and CS.out.cruiseState.enabled
-      accel = float(np.clip(actuators.accel, CarControllerParams.ACCEL_MIN, CarControllerParams.ACCEL_MAX)) if long_enabled else 0.0
+      # Use the latest pedal state before the override reaches carControl. Panda
+      # rejects nonzero acceleration during override, leaving a gap in the stream.
+      accel = 0.0
+      if long_enabled and not CS.out.gasPressed:
+        accel = float(np.clip(actuators.accel, CarControllerParams.ACCEL_MIN, CarControllerParams.ACCEL_MAX))
       # a rejected frame never reached the bus, resend its counter if nothing newer went out
       resend = CS.long_cmd_rejected_updated and CS.long_cmd_rejected_counter == self.long_cmd_counter % 15
       if not resend:

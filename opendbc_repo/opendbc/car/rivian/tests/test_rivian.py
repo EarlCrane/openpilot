@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
+from opendbc.can import CANPacker
 from opendbc.car import gen_empty_fingerprint, structs
 from opendbc.car.car_helpers import get_car
 from opendbc.car.rivian.fingerprints import FW_VERSIONS
@@ -80,3 +81,35 @@ class TestModelLineSpecs(unittest.TestCase):
     self.assertAlmostEqual(VM.l, 3.08, places=6)
     self.assertAlmostEqual(VM.sR, 15.2, places=6)
     self.assertAlmostEqual(calc_slip_factor(VM), -0.0005445721739802007)
+
+
+class TestLongitudinalPedalOverride(unittest.TestCase):
+  def test_fresh_pedal_input_with_stale_car_control(self):
+    for requested_accel in (0.62, -0.72):
+      with self.subTest(requested_accel=requested_accel):
+        CP = CarInterface.get_non_essential_params(CAR.RIVIAN_R1)
+        CP.openpilotLongitudinalControl = True
+        CI = CarInterface(CP, structs.CarParamsSP())
+        CC = structs.CarControl()
+        CC.enabled = True
+        CC.longActive = True
+        CC.actuators.accel = requested_accel
+        CC_SP = structs.CarControlSP()
+        packer = CANPacker("rivian_primary_actuator")
+
+        for counter, pedal in enumerate((0.0, 0.2, 1.1, 0.0)):
+          pedal_msg = packer.make_can_msg("VDM_PropStatus", 0, {
+            "VDM_PropStatus_Counter": counter,
+            "VDM_AcceleratorPedalPosition": pedal,
+            "VDM_VehicleSpeedQ": 1,
+          })
+          now_ns = (counter + 1) * 20_000_000
+          CS, _ = CI.update([(now_ns, [pedal_msg])])
+          self.assertEqual(CS.gasPressed, pedal > 0.0)
+          CS.cruiseState.enabled = True
+          _, sends = CI.apply(CC.as_reader(), CC_SP, now_ns)
+          payload, = (data for address, data, bus in sends if address == 0x160 and bus == 0)
+          raw_accel = ((payload[2] << 3) | (payload[3] >> 5)) - 1024
+          self.assertEqual(raw_accel, 0 if pedal else round(requested_accel * 100))
+          self.assertEqual((payload[4] >> 4) & 3, 1)
+          self.assertEqual(payload[1] & 0xF, counter + 1)
