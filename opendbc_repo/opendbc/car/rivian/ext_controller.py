@@ -1,4 +1,7 @@
+import json
 import math
+import os
+import time
 from collections import deque
 import numpy as np
 
@@ -67,8 +70,17 @@ def get_safety_CP():
   return CP
 
 
+TRACE_DIR = "/data/rivian_eac_trace"
+TRACE_MAX_BYTES = 8 * 1024 * 1024
+TRACE_BURST_FRAMES = 100  # per-frame trace for ~1s after each lateral disengage
+
+
 class ExternalController:
   def __init__(self):
+    self._trace_f = None
+    self._trace_bytes = 0
+    self._trace_burst = 0
+    self._trace_last = None
     self.VM_safety = VehicleModel(get_safety_CP())
 
     # hands-on
@@ -107,6 +119,33 @@ class ExternalController:
     self._update_torque_active(CS, lat_active, desired_angle)
     self._update_angle(CS, lat_active, desired_angle)
     self._update_torque(CS, actuators)
+    self._trace(CS, lat_active, actuators)
+
+  def _trace(self, CS, lat_active: bool, actuators):
+    # diagnostics only: never alters commands, never raises
+    try:
+      key = (bool(lat_active), self.torque_active, self.angle_active, CS.eac_status, CS.eac_error_code)
+      if self._trace_last is not None and self._trace_last[0] and not lat_active:
+        self._trace_burst = TRACE_BURST_FRAMES
+      changed = key != self._trace_last
+      self._trace_last = key
+      if not (changed or self._trace_burst > 0) or self._trace_bytes >= TRACE_MAX_BYTES:
+        return
+      self._trace_burst = max(0, self._trace_burst - 1)
+      if self._trace_f is None:
+        os.makedirs(TRACE_DIR, exist_ok=True)
+        self._trace_f = open(os.path.join(TRACE_DIR, "trace.jsonl"), "a", buffering=1)
+      rec = {"t": round(time.time(), 3), "lat": bool(lat_active), "torque_active": self.torque_active,
+             "angle_active": self.angle_active, "eac_status": CS.eac_status, "eac_err": CS.eac_error_code,
+             "hands_on_lvl": CS.hands_on_level, "hands_on": self.hands_on, "eac_dead": self.eac_dead_frames,
+             "ang_cmd": round(self.apply_angle_last, 2), "ang_meas": round(CS.out.steeringAngleDeg, 2),
+             "ang_des": round(float(actuators.steeringAngleDeg), 2), "v": round(CS.out.vEgoRaw, 2),
+             "brake": bool(CS.out.brakePressed), "pressed": bool(CS.out.steeringPressed), "edge": changed}
+      line = json.dumps(rec) + "\n"
+      self._trace_f.write(line)
+      self._trace_bytes += len(line)
+    except Exception:
+      self._trace_bytes = TRACE_MAX_BYTES  # disable on any failure
 
   def _update_wheel_touched(self, wheel_touched, wheel_touched_min_count):
     self.wheel_touch_cnt += 1 if wheel_touched else -1
