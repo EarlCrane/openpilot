@@ -1,0 +1,54 @@
+name: PR checks
+
+# Lint and unit-test the Python files a pull request changes. Runs on
+# GitHub-hosted runners only: this fork is public, so never point it at a
+# self-hosted runner.
+on:
+  pull_request:
+    branches: [rx-dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          lfs: false
+          submodules: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/pr-checks.yaml
+
+      - name: Install test tools
+        run: pip install numpy "pycapnp==2.1.0" pycryptodome tqdm pytest ruff
+
+      - name: Pick files to check
+        run: |
+          git diff --name-only --diff-filter=d HEAD^1 HEAD > changed.txt
+          python .github/ci/select_tests.py < changed.txt
+
+      - name: Lint changed Python (ruff)
+        run: |
+          if [ -s lint.txt ]; then xargs -a lint.txt -d '\n' ruff check; else echo "No Python files changed."; fi
+
+      - name: Run matching unit tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          if [ -s tests.txt ]; then
+            xargs -a tests.txt -d '\n' python -m pytest -q
+          else
+            echo "::warning::No unit tests matched the changed files. Add tests/test_<module>.py (see AGENTS.md)."
+          fi
