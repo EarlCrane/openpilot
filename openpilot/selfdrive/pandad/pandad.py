@@ -10,6 +10,8 @@ from openpilot.common.params import Params
 from openpilot.common.hardware import HARDWARE
 from openpilot.common.swaglog import cloudlog
 
+from openpilot.sunnypilot.selfdrive.pandad.rivian_long_flasher import flash_rivian_long
+
 
 def panda_ready() -> bool:
   """Is the panda up and running the firmware we ship?"""
@@ -77,6 +79,13 @@ def main() -> None:
       count += 1
 
       HARDWARE.reset_internal_panda()
+
+      # custom flasher for xnor's Rivian Longitudinal Upgrade Kit (F4 panda, prebuilt fw); no-op unless a Rivian is detected
+      try:
+        flash_rivian_long(Panda.list())
+      except Exception:
+        cloudlog.exception("pandad.rivian_long_flash_failed")
+
       if not panda_ready():
         flash_panda()
         assert panda_ready(), "panda not ready after flashing"

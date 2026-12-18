@@ -52,7 +52,7 @@ msgstr "<br><br>Steering lag calibration is {}% complete."
 msgid "ADD"
 msgstr "ADD"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "APN Setting"
 msgstr "APN Setting"
 
@@ -60,7 +60,7 @@ msgstr "APN Setting"
 msgid "Acknowledge Excessive Actuation"
 msgstr "Acknowledge Excessive Actuation"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Advanced"
 msgstr "Advanced"
 
@@ -93,7 +93,7 @@ msgid "Are you sure you want to uninstall?"
 msgstr "Are you sure you want to uninstall?"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Back"
 msgstr "Back"
 
@@ -114,26 +114,22 @@ msgid "CHECK"
 msgstr "CHECK"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "CONNECT"
 msgstr "CONNECT"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "CONNECTING..."
 msgstr "CONNECTING..."
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Cabin Camera"
-msgstr ""
-
-#: openpilot/system/ui/widgets/confirm_dialog.py
-#: openpilot/system/ui/widgets/keyboard.py
-#: openpilot/system/ui/widgets/network.py
-#: openpilot/system/ui/widgets/option_dialog.py
+#: system/ui/widgets/confirm_dialog.py
+#: system/ui/widgets/keyboard.py
+#: system/ui/widgets/network.py
+#: system/ui/widgets/option_dialog.py
 msgid "Cancel"
 msgstr "Cancel"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Cellular Metered"
 msgstr "Cellular Metered"
 
@@ -142,8 +138,12 @@ msgid "Change Language"
 msgstr "Change Language"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Changing this setting will restart openpilot if the car is powered on."
-msgstr "Changing this setting will restart openpilot if the car is powered on."
+msgid "Changing this setting will restart sunnypilot if the car is powered on."
+msgstr ""
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Choose your sponsorship tier and confirm your support"
+msgstr ""
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Click \"add new device\" and scan the QR code on the right"
@@ -166,8 +166,8 @@ msgid "Decline"
 msgstr "Decline"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "Decline, uninstall openpilot"
-msgstr "Decline, uninstall openpilot"
+msgid "Decline, uninstall sunnypilot"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Developer"
@@ -221,6 +221,14 @@ msgstr "ERROR"
 msgid "ETH"
 msgstr "ETH"
 
+#: openpilot/selfdrive/ui/widgets/exp_mode_button.py
+msgid "EXPERIMENTAL MODE ON"
+msgstr "EXPERIMENTAL MODE ON"
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Early Access: Become a sunnypilot Sponsor"
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Enable"
 msgstr "Enable"
@@ -233,7 +241,7 @@ msgstr "Enable ADB"
 msgid "Enable Lane Departure Warnings"
 msgstr "Enable Lane Departure Warnings"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enable Roaming"
 msgstr "Enable Roaming"
 
@@ -241,43 +249,59 @@ msgstr "Enable Roaming"
 msgid "Enable SSH"
 msgstr "Enable SSH"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enable Tethering"
 msgstr "Enable Tethering"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Enable driver monitoring even when openpilot is not engaged."
-msgstr "Enable driver monitoring even when openpilot is not engaged."
+msgid "Enable driver monitoring even when sunnypilot is not engaged."
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Enable openpilot"
-msgstr "Enable openpilot"
+msgid "Enable sunnypilot"
+msgstr ""
 
-#: openpilot/system/ui/widgets/network.py
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Enable the sunnypilot longitudinal control (alpha) toggle to allow Experimental mode."
+msgstr ""
+
+#: system/ui/widgets/network.py
 msgid "Enter APN"
 msgstr "Enter APN"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enter SSID"
 msgstr "Enter SSID"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enter new tethering password"
 msgstr "Enter new tethering password"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enter password"
 msgstr "Enter password"
+
+#: system/ui/sunnypilot/widgets/tree_dialog.py
+msgid "Enter search query"
+msgstr ""
 
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "Enter your GitHub username"
 msgstr "Enter your GitHub username"
 
-#: openpilot/system/ui/widgets/list_view.py
+#: system/ui/widgets/list_view.py
 msgid "Error"
 msgstr "Error"
 
-#: openpilot/system/ui/widgets/network.py
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Experimental Mode"
+msgstr "Experimental Mode"
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Experimental mode is currently unavailable on this car since the car's stock ACC is used for longitudinal control."
+msgstr "Experimental mode is currently unavailable on this car since the car's stock ACC is used for longitudinal control."
+
+#: system/ui/widgets/network.py
 msgid "FORGETTING..."
 msgstr "FORGETTING..."
 
@@ -290,7 +314,6 @@ msgid "Firehose"
 msgstr "Firehose"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose.py
-#: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
 msgstr "Firehose Mode"
 
@@ -298,7 +321,7 @@ msgstr "Firehose Mode"
 msgid "Forget"
 msgstr "Forget"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Forget Wi-Fi Network \"{}\"?"
 msgstr "Forget Wi-Fi Network \"{}\"?"
 
@@ -314,7 +337,7 @@ msgstr "Go to https://connect.comma.ai on your phone"
 msgid "HIGH"
 msgstr "HIGH"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Hidden Network"
 msgstr "Hidden Network"
 
@@ -322,10 +345,12 @@ msgstr "Hidden Network"
 msgid "INSTALL"
 msgstr "INSTALL"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "IP Address"
 msgstr "IP Address"
 
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "If sponsorship status was not updated, please contact a moderator on the community forum at https://community.sunnypilot.ai"
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Initial Max Speed"
 msgstr ""
@@ -333,6 +358,10 @@ msgstr ""
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Install Update"
 msgstr "Install Update"
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Join our Community Forum at https://community.sunnypilot.ai and reach out to a moderator if you have issues"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Joystick Debug Mode"
@@ -386,8 +415,9 @@ msgstr "No release notes available."
 msgid "OFFLINE"
 msgstr "OFFLINE"
 
-#: openpilot/system/ui/widgets/confirm_dialog.py
-#: openpilot/system/ui/widgets/html_render.py
+#: openpilot/selfdrive/ui/layouts/sidebar.py
+#: system/ui/widgets/confirm_dialog.py
+#: system/ui/widgets/html_render.py
 msgid "OK"
 msgstr "OK"
 
@@ -423,6 +453,10 @@ msgstr "Pair Device"
 msgid "Pair device"
 msgstr "Pair device"
 
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Pair your GitHub account"
+msgstr ""
+
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Pair your device to your comma account"
 msgstr "Pair your device to your comma account"
@@ -440,17 +474,17 @@ msgstr "Please connect to Wi-Fi to complete initial pairing"
 msgid "Power Off"
 msgstr "Power Off"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered Wi-Fi connection"
 msgstr "Prevent large data uploads when on a metered Wi-Fi connection"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered cellular connection"
 msgstr "Prevent large data uploads when on a metered cellular connection"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Preview the cabin camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
-msgstr ""
+msgid "Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
+msgstr "Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "QR Code Error"
@@ -468,6 +502,10 @@ msgstr "RESET"
 msgid "REVIEW"
 msgstr "REVIEW"
 
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Re-enter the \"sunnylink\" panel to verify sponsorship status"
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Reboot"
 msgstr "Reboot"
@@ -481,8 +519,8 @@ msgid "Reboot and Update"
 msgstr "Reboot and Update"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Record and Upload Cabin Camera"
-msgstr ""
+msgid "Record and Upload Driver Camera"
+msgstr "Record and Upload Driver Camera"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Record and Upload Microphone Audio"
@@ -525,8 +563,8 @@ msgid "Review Training Guide"
 msgstr "Review Training Guide"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Review the rules, features, and limitations of openpilot"
-msgstr "Review the rules, features, and limitations of openpilot"
+msgid "Review the rules, features, and limitations of sunnypilot"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "SELECT"
@@ -536,11 +574,23 @@ msgstr "SELECT"
 msgid "SSH Keys"
 msgstr "SSH Keys"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Scan the QR code to login to your GitHub account"
+msgstr ""
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Scan the QR code to visit sunnyhaibin's GitHub Sponsors page"
+msgstr ""
+
+#: system/ui/widgets/network.py
 msgid "Scanning Wi-Fi networks..."
 msgstr "Scanning Wi-Fi networks..."
 
-#: openpilot/system/ui/widgets/option_dialog.py
+#: system/ui/sunnypilot/widgets/tree_dialog.py
+msgid "Search"
+msgstr ""
+
+#: system/ui/widgets/option_dialog.py
 msgid "Select"
 msgstr "Select"
 
@@ -584,7 +634,7 @@ msgstr "TEMP"
 msgid "Target Branch"
 msgstr "Target Branch"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Tethering Password"
 msgstr "Tethering Password"
 
@@ -621,8 +671,8 @@ msgid "Upgrade Now"
 msgstr "Upgrade Now"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Upload data from the cabin camera and help improve the driver monitoring algorithm."
-msgstr ""
+msgid "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
+msgstr "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Use Metric System"
@@ -641,34 +691,34 @@ msgid "Waiting to start"
 msgstr "Waiting to start"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "Welcome to openpilot"
-msgstr "Welcome to openpilot"
+msgid "Welcome to sunnypilot"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "When enabled, pressing the accelerator pedal will disengage openpilot."
-msgstr "When enabled, pressing the accelerator pedal will disengage openpilot."
+msgid "When enabled, pressing the accelerator pedal will disengage sunnypilot."
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Wi-Fi Network Metered"
 msgstr "Wi-Fi Network Metered"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Wrong password"
 msgstr "Wrong password"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "You must accept the Terms and Conditions in order to use openpilot."
-msgstr "You must accept the Terms and Conditions in order to use openpilot."
+msgid "You must accept the Terms of Service in order to use sunnypilot."
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "You must accept the Terms and Conditions to use openpilot. Read the latest terms at https://comma.ai/terms before continuing."
-msgstr "You must accept the Terms and Conditions to use openpilot. Read the latest terms at https://comma.ai/terms before continuing."
+msgid "You must accept the Terms of Service to use sunnypilot. Read the latest terms at https://sunnypilot.ai/terms before continuing."
+msgstr ""
 
-#: openpilot/selfdrive/ui/onroad/cabin_camera_dialog.py
+#: openpilot/selfdrive/ui/onroad/driver_camera_dialog.py
 msgid "camera starting"
 msgstr "camera starting"
 
@@ -680,7 +730,7 @@ msgstr "checking..."
 msgid "comma prime"
 msgstr "comma prime"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "default"
 msgstr "default"
 
@@ -700,7 +750,7 @@ msgstr "failed to check for update"
 msgid "finalizing update..."
 msgstr "finalizing update..."
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "for \"{}\""
 msgstr "for \"{}\""
 
@@ -709,7 +759,7 @@ msgstr "for \"{}\""
 msgid "km/h"
 msgstr "km/h"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "leave blank for automatic configuration"
 msgstr "leave blank for automatic configuration"
 
@@ -717,7 +767,7 @@ msgstr "leave blank for automatic configuration"
 msgid "left"
 msgstr "left"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "metered"
 msgstr "metered"
 
@@ -737,11 +787,9 @@ msgstr "now"
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "openpilot Longitudinal Control (Alpha)"
 msgstr "openpilot Longitudinal Control (Alpha)"
-
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "openpilot Unavailable"
 msgstr "openpilot Unavailable"
-
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
 msgstr "openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
@@ -750,7 +798,23 @@ msgstr "openpilot requires the device to be mounted within 4° left or right and
 msgid "right"
 msgstr "right"
 
-#: openpilot/system/ui/widgets/network.py
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "sunnypilot Longitudinal Control (Alpha)"
+msgstr ""
+
+#: openpilot/selfdrive/ui/onroad/alert_renderer.py
+msgid "sunnypilot Unavailable"
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "sunnypilot longitudinal control may come in a future update."
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "sunnypilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
+msgstr ""
+
+#: system/ui/widgets/network.py
 msgid "unmetered"
 msgstr "unmetered"
 
@@ -794,7 +858,17 @@ msgid_plural "{} minutes ago"
 msgstr[0] "{} minute ago"
 msgstr[1] "{} minutes ago"
 
+#: openpilot/selfdrive/ui/layouts/settings/firehose.py
+msgid "{} segment of your driving is in the training dataset so far."
+msgid_plural "{} segments of your driving is in the training dataset so far."
+msgstr[0] "{} segment of your driving is in the training dataset so far."
+msgstr[1] "{} segments of your driving is in the training dataset so far."
+
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "✓ SUBSCRIBED"
 msgstr "✓ SUBSCRIBED"
+
+#: openpilot/selfdrive/ui/widgets/setup.py
+msgid "🔥 Firehose Mode 🔥"
+msgstr "🔥 Firehose Mode 🔥"
 

@@ -52,7 +52,7 @@ msgstr "<br><br>转向延迟校准已完成 {}%。"
 msgid "ADD"
 msgstr "添加"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "APN Setting"
 msgstr "APN 设置"
 
@@ -60,7 +60,7 @@ msgstr "APN 设置"
 msgid "Acknowledge Excessive Actuation"
 msgstr "确认过度作动"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Advanced"
 msgstr "高级"
 
@@ -93,7 +93,7 @@ msgid "Are you sure you want to uninstall?"
 msgstr "确定要卸载吗？"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Back"
 msgstr "返回"
 
@@ -114,26 +114,22 @@ msgid "CHECK"
 msgstr "检查"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "CONNECT"
 msgstr "连接"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "CONNECTING..."
 msgstr "连接中..."
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Cabin Camera"
-msgstr ""
-
-#: openpilot/system/ui/widgets/confirm_dialog.py
-#: openpilot/system/ui/widgets/keyboard.py
-#: openpilot/system/ui/widgets/network.py
-#: openpilot/system/ui/widgets/option_dialog.py
+#: system/ui/widgets/confirm_dialog.py
+#: system/ui/widgets/keyboard.py
+#: system/ui/widgets/network.py
+#: system/ui/widgets/option_dialog.py
 msgid "Cancel"
 msgstr "取消"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Cellular Metered"
 msgstr "蜂窝计量"
 
@@ -142,8 +138,12 @@ msgid "Change Language"
 msgstr "更改语言"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Changing this setting will restart openpilot if the car is powered on."
-msgstr "若车辆通电，更改此设置将重启 openpilot。"
+msgid "Changing this setting will restart sunnypilot if the car is powered on."
+msgstr ""
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Choose your sponsorship tier and confirm your support"
+msgstr ""
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Click \"add new device\" and scan the QR code on the right"
@@ -166,8 +166,8 @@ msgid "Decline"
 msgstr "拒绝"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "Decline, uninstall openpilot"
-msgstr "拒绝并卸载 openpilot"
+msgid "Decline, uninstall sunnypilot"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Developer"
@@ -221,6 +221,14 @@ msgstr "错误"
 msgid "ETH"
 msgstr "ETH"
 
+#: openpilot/selfdrive/ui/widgets/exp_mode_button.py
+msgid "EXPERIMENTAL MODE ON"
+msgstr "实验模式已开启"
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Early Access: Become a sunnypilot Sponsor"
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Enable"
 msgstr "启用"
@@ -233,7 +241,7 @@ msgstr "启用 ADB"
 msgid "Enable Lane Departure Warnings"
 msgstr "启用车道偏离警示"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enable Roaming"
 msgstr "启用漫游"
 
@@ -241,43 +249,59 @@ msgstr "启用漫游"
 msgid "Enable SSH"
 msgstr "启用 SSH"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enable Tethering"
 msgstr "启用网络共享"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Enable driver monitoring even when openpilot is not engaged."
-msgstr "即使未启用 openpilot 也启用驾驶员监控。"
+msgid "Enable driver monitoring even when sunnypilot is not engaged."
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Enable openpilot"
-msgstr "启用 openpilot"
+msgid "Enable sunnypilot"
+msgstr ""
 
-#: openpilot/system/ui/widgets/network.py
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Enable the sunnypilot longitudinal control (alpha) toggle to allow Experimental mode."
+msgstr ""
+
+#: system/ui/widgets/network.py
 msgid "Enter APN"
 msgstr "输入 APN"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enter SSID"
 msgstr "输入 SSID"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enter new tethering password"
 msgstr "输入新的网络共享密码"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enter password"
 msgstr "输入密码"
+
+#: system/ui/sunnypilot/widgets/tree_dialog.py
+msgid "Enter search query"
+msgstr ""
 
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "Enter your GitHub username"
 msgstr "输入您的 GitHub 用户名"
 
-#: openpilot/system/ui/widgets/list_view.py
+#: system/ui/widgets/list_view.py
 msgid "Error"
 msgstr "错误"
 
-#: openpilot/system/ui/widgets/network.py
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Experimental Mode"
+msgstr "实验模式"
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Experimental mode is currently unavailable on this car since the car's stock ACC is used for longitudinal control."
+msgstr "此车型当前无法使用实验模式，因为纵向控制使用的是原厂 ACC。"
+
+#: system/ui/widgets/network.py
 msgid "FORGETTING..."
 msgstr "正在遗忘..."
 
@@ -290,7 +314,6 @@ msgid "Firehose"
 msgstr "数据洪流"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose.py
-#: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
 msgstr "Firehose 模式"
 
@@ -298,7 +321,7 @@ msgstr "Firehose 模式"
 msgid "Forget"
 msgstr "忘记"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Forget Wi-Fi Network \"{}\"?"
 msgstr "要忘记 Wi‑Fi 网络“{}”吗？"
 
@@ -314,7 +337,7 @@ msgstr "在手机上前往 https://connect.comma.ai"
 msgid "HIGH"
 msgstr "高"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Hidden Network"
 msgstr "隐藏网络"
 
@@ -322,10 +345,12 @@ msgstr "隐藏网络"
 msgid "INSTALL"
 msgstr "安装"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "IP Address"
 msgstr "IP 地址"
 
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "If sponsorship status was not updated, please contact a moderator on the community forum at https://community.sunnypilot.ai"
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Initial Max Speed"
 msgstr ""
@@ -333,6 +358,10 @@ msgstr ""
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Install Update"
 msgstr "安装更新"
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Join our Community Forum at https://community.sunnypilot.ai and reach out to a moderator if you have issues"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Joystick Debug Mode"
@@ -386,8 +415,9 @@ msgstr "暂无发行说明。"
 msgid "OFFLINE"
 msgstr "离线"
 
-#: openpilot/system/ui/widgets/confirm_dialog.py
-#: openpilot/system/ui/widgets/html_render.py
+#: openpilot/selfdrive/ui/layouts/sidebar.py
+#: system/ui/widgets/confirm_dialog.py
+#: system/ui/widgets/html_render.py
 msgid "OK"
 msgstr "确定"
 
@@ -423,6 +453,10 @@ msgstr "配对设备"
 msgid "Pair device"
 msgstr "配对设备"
 
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Pair your GitHub account"
+msgstr ""
+
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Pair your device to your comma account"
 msgstr "将设备配对到您的 comma 账号"
@@ -440,17 +474,17 @@ msgstr "请连接 Wi‑Fi 以完成初始配对"
 msgid "Power Off"
 msgstr "关机"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered Wi-Fi connection"
 msgstr "在计量制 Wi‑Fi 连接时避免大量上传"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered cellular connection"
 msgstr "在计量制蜂窝网络时避免大量上传"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Preview the cabin camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
-msgstr ""
+msgid "Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
+msgstr "预览车内摄像头以确保驾驶员监控视野良好。（车辆必须熄火）"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "QR Code Error"
@@ -468,6 +502,10 @@ msgstr "重置"
 msgid "REVIEW"
 msgstr "查看"
 
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Re-enter the \"sunnylink\" panel to verify sponsorship status"
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Reboot"
 msgstr "重启"
@@ -481,8 +519,8 @@ msgid "Reboot and Update"
 msgstr "重启并更新"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Record and Upload Cabin Camera"
-msgstr ""
+msgid "Record and Upload Driver Camera"
+msgstr "录制并上传车内摄像头"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Record and Upload Microphone Audio"
@@ -525,8 +563,8 @@ msgid "Review Training Guide"
 msgstr "查看训练指南"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Review the rules, features, and limitations of openpilot"
-msgstr "查看 openpilot 的规则、功能与限制"
+msgid "Review the rules, features, and limitations of sunnypilot"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "SELECT"
@@ -536,11 +574,23 @@ msgstr "选择"
 msgid "SSH Keys"
 msgstr "SSH 密钥"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Scan the QR code to login to your GitHub account"
+msgstr ""
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Scan the QR code to visit sunnyhaibin's GitHub Sponsors page"
+msgstr ""
+
+#: system/ui/widgets/network.py
 msgid "Scanning Wi-Fi networks..."
 msgstr "正在扫描 Wi‑Fi 网络…"
 
-#: openpilot/system/ui/widgets/option_dialog.py
+#: system/ui/sunnypilot/widgets/tree_dialog.py
+msgid "Search"
+msgstr ""
+
+#: system/ui/widgets/option_dialog.py
 msgid "Select"
 msgstr "选择"
 
@@ -584,7 +634,7 @@ msgstr "温度"
 msgid "Target Branch"
 msgstr "目标分支"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Tethering Password"
 msgstr "网络共享密码"
 
@@ -621,8 +671,8 @@ msgid "Upgrade Now"
 msgstr "立即升级"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Upload data from the cabin camera and help improve the driver monitoring algorithm."
-msgstr ""
+msgid "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
+msgstr "上传车内摄像头数据，帮助改进驾驶员监控算法。"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Use Metric System"
@@ -641,34 +691,34 @@ msgid "Waiting to start"
 msgstr "等待开始"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "Welcome to openpilot"
-msgstr "欢迎使用 openpilot"
+msgid "Welcome to sunnypilot"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "When enabled, pressing the accelerator pedal will disengage openpilot."
-msgstr "启用后，踩下加速踏板将会脱离 openpilot。"
+msgid "When enabled, pressing the accelerator pedal will disengage sunnypilot."
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "Wi-Fi"
 msgstr "Wi‑Fi"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Wi-Fi Network Metered"
 msgstr "Wi‑Fi 计量网络"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Wrong password"
 msgstr "密码错误"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "You must accept the Terms and Conditions in order to use openpilot."
-msgstr "您必须接受条款与条件才能使用 openpilot。"
+msgid "You must accept the Terms of Service in order to use sunnypilot."
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "You must accept the Terms and Conditions to use openpilot. Read the latest terms at https://comma.ai/terms before continuing."
-msgstr "您必须接受条款与条件才能使用 openpilot。继续前请阅读 https://comma.ai/terms 上的最新条款。"
+msgid "You must accept the Terms of Service to use sunnypilot. Read the latest terms at https://sunnypilot.ai/terms before continuing."
+msgstr ""
 
-#: openpilot/selfdrive/ui/onroad/cabin_camera_dialog.py
+#: openpilot/selfdrive/ui/onroad/driver_camera_dialog.py
 msgid "camera starting"
 msgstr "相机启动中"
 
@@ -680,7 +730,7 @@ msgstr "检查中..."
 msgid "comma prime"
 msgstr "comma prime"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "default"
 msgstr "默认"
 
@@ -700,7 +750,7 @@ msgstr "检查更新失败"
 msgid "finalizing update..."
 msgstr "正在完成更新..."
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "for \"{}\""
 msgstr "用于“{}”"
 
@@ -709,7 +759,7 @@ msgstr "用于“{}”"
 msgid "km/h"
 msgstr "km/h"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "leave blank for automatic configuration"
 msgstr "留空以自动配置"
 
@@ -717,7 +767,7 @@ msgstr "留空以自动配置"
 msgid "left"
 msgstr "左"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "metered"
 msgstr "计量"
 
@@ -737,11 +787,9 @@ msgstr "现在"
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "openpilot Longitudinal Control (Alpha)"
 msgstr "openpilot 纵向控制（Alpha）"
-
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "openpilot Unavailable"
 msgstr "openpilot 无法使用"
-
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
 msgstr "openpilot 要求设备安装在左右 4°、上 5° 或下 9° 以内。"
@@ -750,7 +798,23 @@ msgstr "openpilot 要求设备安装在左右 4°、上 5° 或下 9° 以内。
 msgid "right"
 msgstr "右"
 
-#: openpilot/system/ui/widgets/network.py
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "sunnypilot Longitudinal Control (Alpha)"
+msgstr ""
+
+#: openpilot/selfdrive/ui/onroad/alert_renderer.py
+msgid "sunnypilot Unavailable"
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "sunnypilot longitudinal control may come in a future update."
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "sunnypilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
+msgstr ""
+
+#: system/ui/widgets/network.py
 msgid "unmetered"
 msgstr "不限流量"
 
@@ -794,7 +858,17 @@ msgid_plural "{} minutes ago"
 msgstr[0] "{} 分钟前"
 msgstr[1] "{} 分钟前"
 
+#: openpilot/selfdrive/ui/layouts/settings/firehose.py
+msgid "{} segment of your driving is in the training dataset so far."
+msgid_plural "{} segments of your driving is in the training dataset so far."
+msgstr[0] "目前已有 {} 个您的驾驶片段被纳入训练数据集。"
+msgstr[1] "目前已有 {} 个您的驾驶片段被纳入训练数据集。"
+
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "✓ SUBSCRIBED"
 msgstr "✓ 已订阅"
+
+#: openpilot/selfdrive/ui/widgets/setup.py
+msgid "🔥 Firehose Mode 🔥"
+msgstr "🔥 Firehose 模式 🔥"
 

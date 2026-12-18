@@ -52,7 +52,7 @@ msgstr "<br><br>Direksiyon gecikmesi kalibrasyonu %{} tamamlandı."
 msgid "ADD"
 msgstr "EKLE"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "APN Setting"
 msgstr "APN Ayarı"
 
@@ -60,7 +60,7 @@ msgstr "APN Ayarı"
 msgid "Acknowledge Excessive Actuation"
 msgstr "Aşırı Müdahaleyi Onayla"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Advanced"
 msgstr "Gelişmiş"
 
@@ -93,7 +93,7 @@ msgid "Are you sure you want to uninstall?"
 msgstr "Kaldırmak istediğinizden emin misiniz?"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Back"
 msgstr "Geri"
 
@@ -114,26 +114,22 @@ msgid "CHECK"
 msgstr "KONTROL ET"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "CONNECT"
 msgstr "BAĞLAN"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "CONNECTING..."
 msgstr "BAĞLANIYOR..."
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Cabin Camera"
-msgstr ""
-
-#: openpilot/system/ui/widgets/confirm_dialog.py
-#: openpilot/system/ui/widgets/keyboard.py
-#: openpilot/system/ui/widgets/network.py
-#: openpilot/system/ui/widgets/option_dialog.py
+#: system/ui/widgets/confirm_dialog.py
+#: system/ui/widgets/keyboard.py
+#: system/ui/widgets/network.py
+#: system/ui/widgets/option_dialog.py
 msgid "Cancel"
 msgstr "İptal"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Cellular Metered"
 msgstr "Sayaçlı Hücresel"
 
@@ -142,8 +138,12 @@ msgid "Change Language"
 msgstr "Dili Değiştir"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Changing this setting will restart openpilot if the car is powered on."
-msgstr " Bu ayarı değiştirmek, araç çalışıyorsa openpilot'u yeniden başlatacaktır."
+msgid "Changing this setting will restart sunnypilot if the car is powered on."
+msgstr ""
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Choose your sponsorship tier and confirm your support"
+msgstr ""
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Click \"add new device\" and scan the QR code on the right"
@@ -166,8 +166,8 @@ msgid "Decline"
 msgstr "Reddet"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "Decline, uninstall openpilot"
-msgstr "Reddet, openpilot'u kaldır"
+msgid "Decline, uninstall sunnypilot"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Developer"
@@ -221,6 +221,14 @@ msgstr "HATA"
 msgid "ETH"
 msgstr "ETH"
 
+#: openpilot/selfdrive/ui/widgets/exp_mode_button.py
+msgid "EXPERIMENTAL MODE ON"
+msgstr "DENEYSEL MOD AÇIK"
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Early Access: Become a sunnypilot Sponsor"
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Enable"
 msgstr "Etkinleştir"
@@ -233,7 +241,7 @@ msgstr "ADB'yi Etkinleştir"
 msgid "Enable Lane Departure Warnings"
 msgstr "Şerit Terk Uyarılarını Etkinleştir"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enable Roaming"
 msgstr "Dolaşımı Etkinleştir"
 
@@ -241,43 +249,59 @@ msgstr "Dolaşımı Etkinleştir"
 msgid "Enable SSH"
 msgstr "SSH'yi Etkinleştir"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enable Tethering"
 msgstr "İnternet Paylaşımını Etkinleştir"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Enable driver monitoring even when openpilot is not engaged."
-msgstr "openpilot devrede değilken bile sürücü izlemesini etkinleştir."
+msgid "Enable driver monitoring even when sunnypilot is not engaged."
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Enable openpilot"
-msgstr "openpilot'u etkinleştir"
+msgid "Enable sunnypilot"
+msgstr ""
 
-#: openpilot/system/ui/widgets/network.py
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Enable the sunnypilot longitudinal control (alpha) toggle to allow Experimental mode."
+msgstr ""
+
+#: system/ui/widgets/network.py
 msgid "Enter APN"
 msgstr "APN girin"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enter SSID"
 msgstr "SSID girin"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enter new tethering password"
 msgstr "Yeni internet paylaşımı şifresini girin"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Enter password"
 msgstr "Şifre girin"
+
+#: system/ui/sunnypilot/widgets/tree_dialog.py
+msgid "Enter search query"
+msgstr ""
 
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "Enter your GitHub username"
 msgstr "GitHub kullanıcı adınızı girin"
 
-#: openpilot/system/ui/widgets/list_view.py
+#: system/ui/widgets/list_view.py
 msgid "Error"
 msgstr "Hata"
 
-#: openpilot/system/ui/widgets/network.py
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Experimental Mode"
+msgstr "Deneysel Mod"
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Experimental mode is currently unavailable on this car since the car's stock ACC is used for longitudinal control."
+msgstr "Bu araçta boylamsal kontrol için stok ACC kullanıldığından şu anda Deneysel mod kullanılamıyor."
+
+#: system/ui/widgets/network.py
 msgid "FORGETTING..."
 msgstr "UNUTULUYOR..."
 
@@ -290,7 +314,6 @@ msgid "Firehose"
 msgstr "Yoğun veri akışı"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose.py
-#: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
 msgstr "Firehose Modu"
 
@@ -298,7 +321,7 @@ msgstr "Firehose Modu"
 msgid "Forget"
 msgstr "Unut"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Forget Wi-Fi Network \"{}\"?"
 msgstr "\"{}\" Wi‑Fi ağı unutulsun mu?"
 
@@ -314,7 +337,7 @@ msgstr "Telefonunuzda https://connect.comma.ai adresine gidin"
 msgid "HIGH"
 msgstr "YÜKSEK"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Hidden Network"
 msgstr "Gizli Ağ"
 
@@ -322,10 +345,12 @@ msgstr "Gizli Ağ"
 msgid "INSTALL"
 msgstr "YÜKLE"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "IP Address"
 msgstr "IP Adresi"
 
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "If sponsorship status was not updated, please contact a moderator on the community forum at https://community.sunnypilot.ai"
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Initial Max Speed"
 msgstr ""
@@ -333,6 +358,10 @@ msgstr ""
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Install Update"
 msgstr "Güncellemeyi Yükle"
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Join our Community Forum at https://community.sunnypilot.ai and reach out to a moderator if you have issues"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Joystick Debug Mode"
@@ -386,8 +415,9 @@ msgstr "Sürüm notu mevcut değil."
 msgid "OFFLINE"
 msgstr "ÇEVRİMDIŞI"
 
-#: openpilot/system/ui/widgets/confirm_dialog.py
-#: openpilot/system/ui/widgets/html_render.py
+#: openpilot/selfdrive/ui/layouts/sidebar.py
+#: system/ui/widgets/confirm_dialog.py
+#: system/ui/widgets/html_render.py
 msgid "OK"
 msgstr "OK"
 
@@ -423,6 +453,10 @@ msgstr "Cihazı Eşle"
 msgid "Pair device"
 msgstr "Cihazı eşle"
 
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Pair your GitHub account"
+msgstr ""
+
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Pair your device to your comma account"
 msgstr "Cihazınızı comma hesabınızla eşleştirin"
@@ -440,17 +474,17 @@ msgstr "İlk eşleştirmeyi tamamlamak için lütfen Wi‑Fi'a bağlanın"
 msgid "Power Off"
 msgstr "Kapat"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered Wi-Fi connection"
 msgstr "Sayaçlı bir Wi‑Fi bağlantısındayken büyük veri yüklemelerini engelle"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered cellular connection"
 msgstr "Sayaçlı bir hücresel bağlantıdayken büyük veri yüklemelerini engelle"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Preview the cabin camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
-msgstr ""
+msgid "Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
+msgstr "Sürücü izleme görünürlüğünün iyi olduğundan emin olmak için sürücüye bakan kamerayı önizleyin. (araç kapalı olmalıdır)"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "QR Code Error"
@@ -468,6 +502,10 @@ msgstr "SIFIRLA"
 msgid "REVIEW"
 msgstr "GÖZDEN GEÇİR"
 
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Re-enter the \"sunnylink\" panel to verify sponsorship status"
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Reboot"
 msgstr "Yeniden Başlat"
@@ -481,8 +519,8 @@ msgid "Reboot and Update"
 msgstr "Yeniden Başlat ve Güncelle"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Record and Upload Cabin Camera"
-msgstr ""
+msgid "Record and Upload Driver Camera"
+msgstr "Sürücü Kamerasını Kaydet ve Yükle"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Record and Upload Microphone Audio"
@@ -525,8 +563,8 @@ msgid "Review Training Guide"
 msgstr "Eğitim Kılavuzunu İncele"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Review the rules, features, and limitations of openpilot"
-msgstr "openpilot'un kurallarını, özelliklerini ve sınırlamalarını gözden geçirin"
+msgid "Review the rules, features, and limitations of sunnypilot"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "SELECT"
@@ -536,11 +574,23 @@ msgstr "SEÇ"
 msgid "SSH Keys"
 msgstr "SSH Anahtarları"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Scan the QR code to login to your GitHub account"
+msgstr ""
+
+#: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Scan the QR code to visit sunnyhaibin's GitHub Sponsors page"
+msgstr ""
+
+#: system/ui/widgets/network.py
 msgid "Scanning Wi-Fi networks..."
 msgstr "Wi‑Fi ağları taranıyor..."
 
-#: openpilot/system/ui/widgets/option_dialog.py
+#: system/ui/sunnypilot/widgets/tree_dialog.py
+msgid "Search"
+msgstr ""
+
+#: system/ui/widgets/option_dialog.py
 msgid "Select"
 msgstr "Seç"
 
@@ -584,7 +634,7 @@ msgstr "SIC."
 msgid "Target Branch"
 msgstr "Hedef Dal"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Tethering Password"
 msgstr "İnternet Paylaşımı Şifresi"
 
@@ -621,8 +671,8 @@ msgid "Upgrade Now"
 msgstr "Şimdi Yükselt"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Upload data from the cabin camera and help improve the driver monitoring algorithm."
-msgstr ""
+msgid "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
+msgstr "Sürücüye bakan kameradan veri yükleyin ve sürücü izleme algoritmasını geliştirmeye yardımcı olun."
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Use Metric System"
@@ -641,34 +691,34 @@ msgid "Waiting to start"
 msgstr "Başlatma bekleniyor"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "Welcome to openpilot"
-msgstr "openpilot'a hoş geldiniz"
+msgid "Welcome to sunnypilot"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "When enabled, pressing the accelerator pedal will disengage openpilot."
-msgstr "Etkinleştirildiğinde, gaz pedalına basmak openpilot'u devreden çıkarır."
+msgid "When enabled, pressing the accelerator pedal will disengage sunnypilot."
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "Wi-Fi"
 msgstr "Wi‑Fi"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Wi-Fi Network Metered"
 msgstr "Sayaçlı Wi‑Fi Ağı"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "Wrong password"
 msgstr "Yanlış şifre"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "You must accept the Terms and Conditions in order to use openpilot."
-msgstr "openpilot'u kullanmak için Şartlar ve Koşulları kabul etmelisiniz."
+msgid "You must accept the Terms of Service in order to use sunnypilot."
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "You must accept the Terms and Conditions to use openpilot. Read the latest terms at https://comma.ai/terms before continuing."
-msgstr "openpilot'u kullanmak için Şartlar ve Koşulları kabul etmelisiniz. Devam etmeden önce en güncel şartları https://comma.ai/terms adresinde okuyun."
+msgid "You must accept the Terms of Service to use sunnypilot. Read the latest terms at https://sunnypilot.ai/terms before continuing."
+msgstr ""
 
-#: openpilot/selfdrive/ui/onroad/cabin_camera_dialog.py
+#: openpilot/selfdrive/ui/onroad/driver_camera_dialog.py
 msgid "camera starting"
 msgstr "kamera başlatılıyor"
 
@@ -680,7 +730,7 @@ msgstr "kontrol ediliyor..."
 msgid "comma prime"
 msgstr "comma prime"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "default"
 msgstr "varsayılan"
 
@@ -700,7 +750,7 @@ msgstr "güncelleme kontrolü başarısız"
 msgid "finalizing update..."
 msgstr "güncelleme tamamlanıyor..."
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "for \"{}\""
 msgstr "\"{}\" için"
 
@@ -709,7 +759,7 @@ msgstr "\"{}\" için"
 msgid "km/h"
 msgstr "km/h"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "leave blank for automatic configuration"
 msgstr "otomatik yapılandırma için boş bırakın"
 
@@ -717,7 +767,7 @@ msgstr "otomatik yapılandırma için boş bırakın"
 msgid "left"
 msgstr "sol"
 
-#: openpilot/system/ui/widgets/network.py
+#: system/ui/widgets/network.py
 msgid "metered"
 msgstr "sayaçlı"
 
@@ -737,11 +787,9 @@ msgstr "şimdi"
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "openpilot Longitudinal Control (Alpha)"
 msgstr "openpilot Boylamsal Kontrol (Alfa)"
-
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "openpilot Unavailable"
 msgstr "openpilot Kullanılamıyor"
-
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
 msgstr "openpilot, cihazın sağa/sola 4° ve yukarı 5° veya aşağı 9° içinde monte edilmesini gerektirir."
@@ -750,7 +798,23 @@ msgstr "openpilot, cihazın sağa/sola 4° ve yukarı 5° veya aşağı 9° içi
 msgid "right"
 msgstr "sağ"
 
-#: openpilot/system/ui/widgets/network.py
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "sunnypilot Longitudinal Control (Alpha)"
+msgstr ""
+
+#: openpilot/selfdrive/ui/onroad/alert_renderer.py
+msgid "sunnypilot Unavailable"
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "sunnypilot longitudinal control may come in a future update."
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "sunnypilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
+msgstr ""
+
+#: system/ui/widgets/network.py
 msgid "unmetered"
 msgstr "sayaçsız"
 
@@ -794,7 +858,17 @@ msgid_plural "{} minutes ago"
 msgstr[0] "{} dakika önce"
 msgstr[1] "{} dakika önce"
 
+#: openpilot/selfdrive/ui/layouts/settings/firehose.py
+msgid "{} segment of your driving is in the training dataset so far."
+msgid_plural "{} segments of your driving is in the training dataset so far."
+msgstr[0] "{} segment sürüşünüz eğitim veri setinde."
+msgstr[1] "{} segment sürüşünüz eğitim veri setinde."
+
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "✓ SUBSCRIBED"
 msgstr "✓ ABONE"
+
+#: openpilot/selfdrive/ui/widgets/setup.py
+msgid "🔥 Firehose Mode 🔥"
+msgstr "🔥 Firehose Modu 🔥"
 

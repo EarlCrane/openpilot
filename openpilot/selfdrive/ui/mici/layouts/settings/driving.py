@@ -29,6 +29,7 @@ class DrivingLayoutMici(NavScroller):
                                        description="Enable to use openpilot driver assistance.\n" +
                                                    "Disable to use your car's stock driver assistance.")
 
+
     self._scroller.add_widgets([
       self._personality_toggle,
       self._initial_cruise_speed,

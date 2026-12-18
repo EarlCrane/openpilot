@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 from openpilot.common.test import OpenpilotTestCase
 from openpilot.cereal import log
+from opendbc.car.structs import car
 from openpilot.common.realtime import DT_DMON
 from openpilot.selfdrive.monitoring.policy import AlwaysOnSleepFilter, DriverMonitoring, DRIVER_MONITOR_SETTINGS
 
