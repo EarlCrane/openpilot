@@ -141,6 +141,7 @@ env = Environment(
     "#openpilot/cereal/gen/cpp",
     acados_include_dirs,
     [x.INCLUDE_DIR for x in pkgs],
+    eigen.INCLUDE_DIR,  # sunnypilot C++ (locationd_llk, transformations) includes <eigen3/Eigen/...>
     "#",
   ],
   LIBPATH=[
