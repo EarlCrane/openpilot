@@ -111,6 +111,7 @@ env = Environment(
   ENV={
     "PATH": os.environ['PATH'],
     "TMPDIR": os.environ.get('TMPDIR', '/tmp'),
+    "CACHEDB": os.environ.get("CACHEDB", os.path.join(os.path.expanduser("~/.cache"), "tinygrad", "cache.db")),
     "PYTHONPATH": os.pathsep.join(submodule_python_paths),
     "ACADOS_SOURCE_DIR": acados.DIR,
     "ACADOS_PYTHON_INTERFACE_PATH": acados.TEMPLATE_DIR,
@@ -234,6 +235,8 @@ else:
   envNanobind["LINKFLAGS"] = ["-pthread", "-shared"]
 Export('envNanobind')
 
+# wire vendored eigen into global env (sunnypilot transforms include <eigen3/Eigen/Dense>)
+env.Append(CPPPATH=[eigen.INCLUDE_DIR])
 Export('env', 'arch', 'acados', 'release', 'ffmpeg_libs')
 
 # Setup cache dir

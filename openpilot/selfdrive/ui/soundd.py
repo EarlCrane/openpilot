@@ -33,6 +33,7 @@ if HARDWARE.get_device_type() == "tizi":
   VOLUME_BASE = 10
 
 AudibleAlert = log.SelfdriveState.AudibleAlert
+AudibleAlertSP = custom.SelfdriveStateSP.AudibleAlert
 # internal sound keys, not AudibleAlerts
 CRITICAL_MAX = -1
 DM_CRITICAL_MAX = -2

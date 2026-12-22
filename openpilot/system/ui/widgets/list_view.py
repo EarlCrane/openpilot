@@ -1,7 +1,7 @@
 import math
 import os
 import raylib_nb as rl
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from abc import ABC
 from openpilot.system.ui.lib.application import gui_app, FontWeight, MousePos, TextAlignment, TextAlignmentVertical
 from openpilot.system.ui.lib.multilang import tr

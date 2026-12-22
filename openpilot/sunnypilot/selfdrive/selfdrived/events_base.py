@@ -215,7 +215,14 @@ class ImmediateDisableAlert(Alert):
     super().__init__("TAKE CONTROL IMMEDIATELY", alert_text_2,
                      AlertStatus.critical, AlertSize.full,
                      Priority.HIGHEST, VisualAlert.steerRequired,
-                     AudibleAlert.warningImmediate, 4.),
+                     AudibleAlert.warningImmediateUser, 4.),
+
+
+# user-triggered ImmediateDisable, plays the driver sound
+class UserImmediateDisableAlert(ImmediateDisableAlert):
+  def __init__(self, alert_text_2: str):
+    super().__init__(alert_text_2)
+    self.audible_alert = AudibleAlert.warningImmediateUser
 
 
 class EngagementAlert(Alert):

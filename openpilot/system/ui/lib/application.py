@@ -9,6 +9,7 @@ import numpy as np
 import raylib_nb as rl
 import threading
 import subprocess
+import platform
 from contextlib import contextmanager
 from collections.abc import Callable
 from collections import deque
@@ -19,6 +20,7 @@ from importlib.resources import as_file, files
 from openpilot.common.swaglog import cloudlog
 from openpilot.common.hardware import HARDWARE, PC
 from openpilot.system.ui.lib.multilang import FONT_FALLBACK_LANGUAGES, TRANSLATIONS_DIR, multilang
+from openpilot.system.ui.sunnypilot.lib.application import GuiApplicationExt
 from openpilot.common.realtime import Ratekeeper
 
 if TYPE_CHECKING:
@@ -43,6 +45,15 @@ RECORD_QUALITY = int(os.getenv("RECORD_QUALITY", "23"))  # Dynamic bitrate quali
 RECORD_BITRATE = os.getenv("RECORD_BITRATE", "")  # Target bitrate e.g. "2000k" (overrides RECORD_QUALITY when set)
 RECORD_SPEED = int(os.getenv("RECORD_SPEED", "1"))  # Speed multiplier
 OFFSCREEN = os.getenv("OFFSCREEN") == "1"  # Disable FPS limiting for fast offline rendering
+
+GL_VERSION = """
+#version 300 es
+precision highp float;
+"""
+if platform.system() == "Darwin":
+  GL_VERSION = """
+    #version 330 core
+  """
 
 BURN_IN_MODE = "BURN_IN" in os.environ
 # a pixel's burn-in risk by its blue, from green to yellow to red
