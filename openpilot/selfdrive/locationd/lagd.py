@@ -372,6 +372,9 @@ def retrieve_initial_lag(params: Params, CP: car.CarParams):
         if last_CP.carFingerprint != CP.carFingerprint:
           raise Exception("Car model mismatch")
 
+        if last_CP.flags != CP.flags:
+          raise Exception("Car flags changed (e.g. angle harness added/removed); discard stale lag")
+
         lag, valid_blocks, status, version = ld.lateralDelayEstimate, ld.validBlocks, ld.status, ld.version
         assert valid_blocks <= BLOCK_NUM, "Invalid number of valid blocks"
         assert status != log.LateralDelay.Status.invalid, "Lag estimate is invalid"

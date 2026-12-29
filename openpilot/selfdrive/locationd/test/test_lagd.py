@@ -81,6 +81,24 @@ class TestLagd(OpenpilotTestCase):
         params.put("CarParamsPrevRoute", CP.as_builder().to_bytes(), block=True)
         assert retrieve_initial_lag(params, CP) is None
 
+  def test_saved_params_discarded_when_car_flags_change(self):
+    params = Params()
+    CP = get_test_car_params()
+
+    msg = messaging.new_message('lateralDelay')
+    msg.lateralDelay.lateralDelayEstimate = random.random()
+    msg.lateralDelay.validBlocks = random.randint(1, 10)
+    msg.lateralDelay.version = VERSION
+    params.put("LiveDelay", msg.to_bytes(), block=True)
+
+    prev_CP = CP.as_builder()
+    prev_CP.flags = CP.flags ^ 2
+    params.put("CarParamsPrevRoute", prev_CP.to_bytes(), block=True)
+    assert retrieve_initial_lag(params, CP) is None
+
+    params.put("CarParamsPrevRoute", CP.as_builder().to_bytes(), block=True)
+    assert retrieve_initial_lag(params, CP) is not None
+
   def test_ncc(self):
     rng = np.random.default_rng()
     lag_frames = random.randint(1, 19)
