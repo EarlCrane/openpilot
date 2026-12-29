@@ -12,6 +12,7 @@ from openpilot.common.swaglog import cloudlog
 
 from opendbc.car.car_helpers import interfaces
 from opendbc.car.vehicle_model import VehicleModel
+from opendbc.car.rivian.values import RivianFlags
 from openpilot.selfdrive.controls.lib.drive_helpers import clip_curvature
 from openpilot.selfdrive.controls.lib.latcontrol import LatControl
 from openpilot.selfdrive.controls.lib.latcontrol_pid import LatControlPID
@@ -61,6 +62,15 @@ class Controls:
       self.LaC = LatControlPID(self.CP, self.CI, DT_CTRL)
     elif self.CP.lateralTuning.which() == 'torque':
       self.LaC = LatControlTorque(self.CP, self.CI, DT_CTRL)
+
+    # Rivian with the xnor extreme angle harness steers on the EPAS angle channel with a cooperative torque fallback.
+    # Run the angle controller next to the torque controller: the car controller steers on the published angle and
+    # hands over to torque (and back) when the driver grabs the wheel.
+    self.LaC_angle: LatControlAngle | None = None
+    if self.CP.brand == 'rivian' and (self.CP.flags & RivianFlags.ANGLE_HARNESS):
+      self.LaC_angle = LatControlAngle(self.CP, self.CI, DT_CTRL)
+    # true while the car controller is steering on the angle channel (torque output idle)
+    self.angle_steering = False
 
   def update(self):
     self.sm.update(15)
@@ -128,10 +138,24 @@ class Controls:
     lat_delay = self.sm["lateralDelay"].lateralDelay + LAT_SMOOTH_SECONDS
 
     actuators.curvature = self.desired_curvature
+    if self.LaC_angle is not None:
+      # the torque output is 0 while the car controller steers on the angle channel
+      self.angle_steering = bool(CC.latActive and self.sm['carOutput'].actuatorsOutput.torqueOutputCan == 0)
     steer, lateral_output, lac_log = self.LaC.update(CC.latActive, CS, self.VM, lp,
-                                                     self.steer_limited_by_safety, self.desired_curvature,
+                                                     self.steer_limited_by_safety or self.angle_steering, self.desired_curvature,
                                                      curvature_limited, lat_delay)
     actuators.torque = float(steer)
+    if self.LaC_angle is not None:
+      # always publish the angle command: the car controller steers on it in angle mode and gates the
+      # torque to angle hand over on it while in torque mode
+      _, lateral_output, angle_log = self.LaC_angle.update(CC.latActive, CS, self.VM, lp,
+                                                           self.steer_limited_by_safety, self.desired_curvature,
+                                                           curvature_limited, lat_delay)
+      if not self.angle_steering:
+        self.LaC_angle.reset()
+        # keep the logged lateral control state type constant, and report the torque controller's saturation
+        angle_log.saturated = lac_log.saturated
+      lac_log = angle_log
     if self.CP.steerControlType == car.CarParams.SteerControlType.curvature:
       actuators.curvature = float(lateral_output)
     else:
@@ -178,7 +202,7 @@ class Controls:
 
     if self.sm['selfdriveState'].active:
       CO = self.sm['carOutput']
-      if self.CP.steerControlType == car.CarParams.SteerControlType.angle:
+      if self.CP.steerControlType == car.CarParams.SteerControlType.angle or self.angle_steering:
         self.steer_limited_by_safety = abs(CC.actuators.steeringAngleDeg - CO.actuatorsOutput.steeringAngleDeg) > \
                                               STEER_ANGLE_SATURATION_THRESHOLD
       else:
@@ -207,7 +231,7 @@ class Controls:
     CC.driverMonitoringEscalation = cs.forceDecel
 
     lat_tuning = self.CP.lateralTuning.which()
-    if self.CP.steerControlType == car.CarParams.SteerControlType.angle:
+    if self.CP.steerControlType == car.CarParams.SteerControlType.angle or self.LaC_angle is not None:
       cs.lateralControlState.angleState = lac_log
     elif self.CP.steerControlType == car.CarParams.SteerControlType.curvature:
       cs.lateralControlState.curvatureState = lac_log
